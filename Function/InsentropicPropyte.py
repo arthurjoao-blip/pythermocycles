@@ -8,6 +8,7 @@ class isentropcicTrasformations:
                 enthalpy=PropsSI("H","P",Ptaget,"S",entropy,fluid)
                 Temperature=PropsSI("T","P",Ptaget,"S",entropy,fluid)
                 specificVolume=PropsSI("D","S",entropy,"P",Ptaget,fluid)**(-1)
-                title=PropsSI("Q","S",entropy,"P",Ptaget,fluid)
-                return {"P":Ptaget, "T":Temperature, "V": specificVolume, "H":enthalpy, "S":entropy, "X": title}
+                X=PropsSI("Q","S",entropy,"P",Ptaget,fluid)
+                return {"P":Ptaget, "T":Temperature, "V": specificVolume, "H":enthalpy, "S":entropy, "X": X}
 
+#está sem problema, estou conseguindo calcular o estado final, com base em grandezas que não dão errado dentro do sino de saturação.

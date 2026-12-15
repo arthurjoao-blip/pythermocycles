@@ -1,16 +1,18 @@
 from Function.FluidState import fluidState as fluid
 from Function.InsentropicPropyte import isentropcicTrasformations as Insentropic
 from CoolProp.CoolProp import PropsSI
+from Interface.GraphPlot import GraphPlot
 class Turbo_machine:
+    
     def __init__(self,
                  massflow,
-                  pressureInlet,temperatureinlet,
+                  pressureInlet,temperatureinlet,xInlet,
                   pressureFinal,fluidtype,isentropicEfficiency ):
-        
+
         self.massflow=float(massflow) # [kg/s]
 
         #fluid instance
-        self.fluidinlet=fluid(float(pressureInlet),float(temperatureinlet),str(fluidtype)) 
+        self.fluidinlet=fluid(float(pressureInlet),float(temperatureinlet),str(fluidtype),float(xInlet)) # [Pa], [K],[ex: "Water"] ,[Title]
 
         #Insentropic trasformation in the started fluid
         self.fluidIsentropic=Insentropic(self.fluidinlet.state["S"],fluidtype,pressureFinal) 
@@ -25,12 +27,18 @@ class Turbo_machine:
         Treal=PropsSI("T","P",self.fluidIsentropic.state["P"],"H",Hreal,fluidtype)
 
         #stade of the final fluid 
-        self.fluidOutlet=fluid(self.fluidIsentropic.state["P"],Treal,fluidtype)
+        self.fluidOutlet=fluid(self.fluidIsentropic.state["P"],Treal,fluidtype,self.fluidIsentropic.state["X"])
 
         #Entropy generantion
         self.Sger=float(self.EntropyGenerationFlow(self.fluidinlet,self.fluidOutlet,massflow)) # [W/k]
 
         self.power=float( Turbo_machine.PowerUsing (self.fluidinlet,self.fluidOutlet,massflow)) #[W]
+
+        self.Pmap_Vmap_Isentropic= Turbo_machine.Creating_Pmap_Vmap_Isentropic(self.fluidinlet.fluidType,self.fluidinlet.state["P"],
+                                                                self.fluidOutlet.state["P"],self.fluidinlet.state["S"])
+        self.Pmap_Vmap_Real= Turbo_machine.Creating_Pmap_Vmap_Real(self.fluidinlet.state["S"],
+                                                                   self.fluidOutlet.state["S"],self.fluidinlet.fluidType,
+                                                                   self.fluidinlet.state["P"],self.fluidOutlet.state["P"])
 
     #nt=(h1-h2r)/(h1-h2s), this calculations is determined with the turbine calculete
     @staticmethod
@@ -59,3 +67,37 @@ class Turbo_machine:
             return ef**-1
         else: 
             return ef
+
+        
+    @staticmethod 
+    def Creating_Pmap_Vmap_Isentropic(fluidtype,pressureinitial,pressurefinal,S):
+        vmap=[]
+        pmap=[]
+        for i in range(1,101):
+            pressure=pressureinitial+(pressurefinal-pressureinitial)*i/100
+            pmap.append(pressure)
+            v=PropsSI("D","P",pressure,"S",S,fluidtype)**(-1)
+            vmap.append(v)
+        return{"Pmap":pmap,"Vmap":vmap}
+
+    
+    @staticmethod 
+    def Creating_Pmap_Vmap_Real(Si,Sf,fluidtype,pressureinitial,pressurefinal):
+        vmap=[]
+        pmap=[]
+        for i in range(1,101):
+            pressure=pressureinitial+(pressurefinal-pressureinitial)*i/100
+            pmap.append(pressure)
+            S=Si+(Sf-Si)*i/100
+            v=PropsSI("D","P",pressure,"S",S,fluidtype)**(-1)
+            vmap.append(v)
+        return{"Pmap":pmap,"Vmap":vmap}
+
+
+    def graph_creating_PVreal(self):
+        graphPlot=GraphPlot(self.fluidinlet.fluidType,self.Pmap_Vmap_Real["Pmap"],self.Pmap_Vmap_Real["Vmap"])
+        graphPlot.plot()
+
+    def graph_creating_PV_Isentropic(self):
+        graphPlot=GraphPlot(self.fluidinlet.fluidType,self.Pmap_Vmap_Isentropic["Pmap"],self.Pmap_Vmap_Isentropic["Vmap"])   
+        graphPlot.plot()
