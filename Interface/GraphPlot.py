@@ -18,7 +18,20 @@ class GraphPlot:
         plt.figure(figsize=(8, 5))
         plt.plot(self.v_liq, np.array(self.p_domo)/1e5, 'k--', alpha=0.5, label='Domo de saturação')
         plt.plot(self.v_vap, np.array(self.p_domo)/1e5, 'k--', alpha=0.5)
-        plt.plot(self.vmap, np.array(self.pmap) / 1e5, 'b-', lw=2, label='Ciclo')
+        
+        p_bar = np.array(self.pmap) / 1e5
+        plt.plot(self.vmap, p_bar, 'b-', lw=2, label='Ciclo')
+
+        # Adiciona a seta indicando o sentido da transformação no meio da curva
+        if len(self.vmap) > 1:
+            idx = len(self.vmap) // 2
+            plt.annotate(
+                '',
+                xy=(self.vmap[idx + 1], p_bar[idx + 1]),     # ponta da seta
+                xytext=(self.vmap[idx], p_bar[idx]),         # base da seta
+                arrowprops=dict(arrowstyle='->', color='blue', lw=2, mutation_scale=20)
+            )
+
         plt.xscale('log')
         plt.xlabel('Volume específico $v$ [m³/kg]')
         plt.ylabel('Pressão $p$ [bar]')
