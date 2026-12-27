@@ -4,7 +4,7 @@
 import math
 
 from CoolProp.CoolProp import PropsSI
-from Function.FluidState import fluidState
+from Function.FluidState import FluidState
 from Componests.Condensador import Condensador
 from Componests.Evaporador import Evaporador
 
@@ -22,7 +22,7 @@ def executar_testes():
     # Condensador: vapor saturado a 8 bar -> liquido saturado a 8 bar.
     p_cond = 800_000  # Pa
     t_cond = PropsSI("T", "P", p_cond, "Q", 1, fluido)
-    entrada_cond = fluidState(p_cond, t_cond, fluido, 1)
+    entrada_cond = FluidState(p_cond, t_cond, fluido, 1)
     cond = Condensador(m, entrada_cond)
 
     verificar_proximidade(cond.fluidOutlet.state["P"], p_cond)
@@ -39,7 +39,7 @@ def executar_testes():
     p_evap = 300_000  # Pa
     x_entrada = 0.25
     t_evap = PropsSI("T", "P", p_evap, "Q", x_entrada, fluido)
-    entrada_evap = fluidState(p_evap, t_evap, fluido, x_entrada)
+    entrada_evap = FluidState(p_evap, t_evap, fluido, x_entrada)
     evap = Evaporador(m, entrada_evap)
 
     verificar_proximidade(evap.fluidOutlet.state["P"], p_evap)

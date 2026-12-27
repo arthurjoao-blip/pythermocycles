@@ -1,4 +1,4 @@
-from Function.FluidState import fluidState as fluid
+from Function.FluidState import FluidState as fluid
 from Function.InsentropicPropyte import isentropcicTrasformations as Insentropic
 from CoolProp.CoolProp import PropsSI
 from Interface.GraphPlot import GraphPlot
@@ -13,7 +13,6 @@ class Turbo_machine:
 
         #fluid instance
         self.fluidinlet=fluid(float(pressureInlet),float(temperatureinlet),str(fluidtype),float(xInlet)) # [Pa], [K],[ex: "Water"] ,[Title]
-
         #Insentropic trasformation in the started fluid
         self.fluidIsentropic=Insentropic(self.fluidinlet.state["S"],fluidtype,pressureFinal) 
 
@@ -40,6 +39,8 @@ class Turbo_machine:
                                                                    self.fluidOutlet.state["S"],self.fluidinlet.fluidType,
                                                                    self.fluidinlet.state["P"],self.fluidOutlet.state["P"])
 
+
+#Nt=Nc**-1
     #nt=(h1-h2r)/(h1-h2s), this calculations is determined with the turbine calculete
     @staticmethod
     def entalphyReal(nt,entalphyInlet,entalphyisentropic):

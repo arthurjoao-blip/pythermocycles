@@ -1,5 +1,6 @@
 from CoolProp.CoolProp import PropsSI
-class fluidState:
+
+class FluidState:
     def __init__(self,pressure,temperature,fluid, X ):
         self.pressure= float(pressure)
         self.temperature= float(temperature)
