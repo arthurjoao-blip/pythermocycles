@@ -1,8 +1,8 @@
 #The isenctropicTrasformation using the Temperature target and incial entropy
 from CoolProp.CoolProp import PropsSI
 class isentropcicTrasformations:
-    def __init__(self,entropy,fluid,Ttaget ):
-        self.state=dict(self.creatingDictState(entropy,Ttaget,fluid))
+    def __init__(self,entropy,fluid,Ptaget ):
+        self.state=dict(self.creatingDictState(entropy,Ptaget,fluid))
     @staticmethod
     def creatingDictState(entropy,Ptaget,fluid):
                 enthalpy=PropsSI("H","P",Ptaget,"S",entropy,fluid)

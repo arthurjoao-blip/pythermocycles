@@ -5,8 +5,8 @@ import math
 
 from CoolProp.CoolProp import PropsSI
 from Function.FluidState import FluidState
-from Componests.Condensador import Condensador
-from Componests.Evaporador import Evaporador
+from Componests.Trocadores_Folder.Condensador import Condensador
+from Componests.Trocadores_Folder.Evaporador import Evaporador
 
 
 def verificar_proximidade(valor, esperado):
