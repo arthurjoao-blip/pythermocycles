@@ -1,29 +1,12 @@
-from Componests.Turbomachine import Turbo_machine
-# 1. Teste de Turbina (expansão: R134a superaquecido de 12 bar para 3 bar)
-print("=== TESTE DE TURBINA ===")
-turbina = Turbo_machine(
-    massflow=0.05,               # [kg/s]
-    pressureInlet=1200000,       # 12 bar [Pa]
-    temperatureinlet=350.15,     # 77 °C [K]
-    xInlet=-1,                   # -1 ou valor ignorado fora do domo (superaquecido)
-    pressureFinal=300000,        # 3 bar [Pa]
-    fluidtype="R134a",
-    isentropicEfficiency=0.80
-)
-turbina.information()
-turbina.graph_creating_PVreal()
+from Componests.MaquinasTurbo import Maquina_turbo as Mt
 
+print("T=== TESTE DE TURBINA NOVA ===")
+Turbina=Mt("R134a",1200000,"P",(350.15-7),"T",320000,"P",0.8,0.05)
+Turbina.informacao_do_componente()
+Turbina.gerador_de_grafico_PV_real()
 
-# 2. Teste de Compressor (compressão: R134a de 2 bar para 10 bar)
-print("\n=== TESTE DE COMPRESSOR ===")
-compressor = Turbo_machine(
-    massflow=0.05,               # [kg/s]
-    pressureInlet=200000,        # 2 bar [Pa]
-    temperatureinlet=285.15,     # 12 °C [K]
-    xInlet=-1,                   # superaquecido na entrada
-    pressureFinal=1000000,       # 10 bar [Pa]
-    fluidtype="R134a",
-    isentropicEfficiency=0.80
-)
-compressor.information()
-compressor.graph_creating_PVreal()
+print("T=== TESTE DE COMPRESSOR NOVA ===")
+Compressor=Mt("R134a",200000,"P",(285.15-7),"T",1000000,"P",0.8,0.05)
+Compressor.informacao_do_componente()
+Compressor.gerador_de_grafico_PV_real()
+
